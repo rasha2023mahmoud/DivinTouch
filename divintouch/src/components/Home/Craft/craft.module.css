@@ -1,0 +1,139 @@
+.craftContainer {
+    width: 100%;
+    padding: 5rem 48px;
+}
+
+.craftContainer :global(.masked-heading) {
+    overflow-x: clip;
+}
+
+.cardContainer {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 568px));
+    justify-content: center;
+    gap: 24px;
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+}
+
+.craftDetails {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "text image";
+    gap: 24px;
+    min-width: 0;
+}
+
+.textSide,
+.craftBanner {
+    min-width: 0;
+    height: 280px;
+    border-radius: 16px;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.textSide {
+    grid-area: text;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 24px;
+    text-align: left;
+    background: #f8f8f8;
+}
+
+.textSide :global(.fold-text) {
+    max-width: 100%;
+}
+
+.textSide:hover,
+.craftBanner:hover {
+    transform: translateY(-8px);
+    border-radius: 16px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+.craftBanner {
+    grid-area: image;
+    overflow: hidden;
+}
+
+.craftBanner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media (max-width: 1255px) {
+    .cardContainer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1201px) {
+    .craftDetails:nth-child(-n + 2) {
+        grid-template-areas: "image text";
+    }
+
+    .craftDetails:nth-child(n + 3) {
+        grid-template-areas: "text image";
+    }
+}
+
+@media (max-width: 1200px) {
+    .craftContainer {
+        padding-inline: 36px;
+    }
+}
+
+@media (max-width: 992px) {
+    .craftContainer {
+        padding-block: 4rem;
+        padding-inline: 24px;
+    }
+
+    .cardContainer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .craftContainer {
+        padding: 3rem 16px;
+    }
+
+    .cardContainer {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .craftDetails {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "text"
+            "image";
+    }
+
+    .textSide,
+    .craftBanner {
+        min-width: 0;
+        height: 280px;
+    }
+
+    .craftBanner img {
+        height: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+    .craftContainer {
+        padding-block: 2.5rem;
+        padding-inline: 12px;
+    }
+
+    .textSide {
+        padding: 20px;
+    }
+}

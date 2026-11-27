@@ -1,0 +1,121 @@
+.followSection {
+    width: 100%;
+    overflow-x: clip;
+    padding: 5rem 48px;
+}
+
+.followSection :global(.masked-heading) {
+    overflow-x: clip;
+}
+
+.paragraphContainer {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto 32px;
+}
+
+.paragraphContainer p {
+    --bs-text-opacity: 1;
+    margin: 0;
+    color: rgba(var(--bs-secondary-rgb), var(--bs-text-opacity)) !important;
+}
+
+.cardsRow {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+    max-width: 1368px;
+    margin-inline: auto;
+}
+
+.cardFollow {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+.instaProfile {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 350ms ease;
+    border-radius: 16px;
+}
+
+.cardFollow .instaImages {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    background: rgba(132, 184, 170, 0.75);
+    color: rgb(255, 255, 255);
+    font-size: 32px;
+    opacity: 0;
+    transition: opacity 350ms ease;
+}
+
+.cardFollow:hover .instaProfile {
+    transform: scale(1.08);
+}
+
+.cardFollow:hover .instaImages,
+.cardFollow:focus-within .instaImages {
+    opacity: 1;
+}
+
+@media (max-width: 1200px) {
+    .followSection {
+        padding-inline: 36px;
+    }
+
+    .cardsRow {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 992px) {
+    .followSection {
+        padding-block: 4rem;
+        padding-inline: 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .followSection {
+        padding: 3rem 16px;
+    }
+
+    .cardsRow {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .followSection {
+        padding-inline: 12px;
+    }
+
+    .cardsRow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 332px;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 420px) {
+    .followSection {
+        padding-block: 2.5rem;
+    }
+}

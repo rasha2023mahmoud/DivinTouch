@@ -1,0 +1,129 @@
+.chooseLookContainer {
+    width: 100%;
+    padding: 5rem 48px;
+
+}
+
+.chooseLookCards {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+}
+
+.chooseLookContainer :global(.masked-heading) {
+    overflow-x: clip;
+    /* max-width: 1400px !important; */
+}
+
+.lookCard {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    transition: transform 350ms ease, box-shadow 350ms ease;
+}
+
+.lookCard:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+.imgLook {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+}
+
+.lookOverlay {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 24px;
+    text-align: left;
+    background: transparent;
+}
+
+.upperOverlay {
+    max-width: 100%;
+}
+
+.upperOverlay :global(.masked-heading) {
+    font-size: 16px !important;
+    text-align: start !important;
+}
+
+.upperOverlay h5 {
+    margin: 0 0 0.5rem;
+    font-size: 1.25rem;
+}
+
+.descLook {
+    margin: 0;
+    color: #333;
+    font-size: 15px;
+    line-height: normal;
+}
+
+.lowerOverlay {
+    margin-top: auto;
+}
+
+.lowerOverlay :global(.btn):hover,
+.lowerOverlay :global(.btn):focus,
+.lowerOverlay :global(.btn):active {
+    color: var(--white_color) !important;
+    background-color: var(--theme_color) !important;
+    border-color: var(--theme_color) !important;
+}
+
+@media (max-width: 1200px) {
+    .chooseLookContainer {
+        padding-inline: 36px;
+    }
+}
+
+@media (max-width: 992px) {
+    .chooseLookContainer {
+        padding-block: 4rem;
+        padding-inline: 24px;
+    }
+
+    .lookOverlay {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .chooseLookContainer {
+        padding: 3rem 16px;
+    }
+}
+
+@media (max-width: 420px) {
+    .chooseLookContainer {
+        padding-block: 2.5rem;
+        padding-inline: 12px;
+    }
+
+    .lookOverlay {
+        padding: 16px;
+    }
+
+    .upperOverlay h5 {
+        font-size: 1.15rem;
+    }
+}
+
+@media (max-width: 320px) {
+    .chooseLookContainer {
+        padding: 2rem 10px;
+    }
+
+    .lookOverlay {
+        padding: 12px;
+    }
+}

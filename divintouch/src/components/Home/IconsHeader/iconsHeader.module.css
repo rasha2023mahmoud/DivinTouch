@@ -1,0 +1,68 @@
+.iconsHeadContainer {
+    width: 100%;
+    height: auto;
+    padding: 24px 12px;
+    border-bottom: 1px solid var(--code-bg);
+}
+
+.iconsBox {
+    width: 100%;
+}
+
+.insideBox {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.75rem;
+}
+
+.iconsHead {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.svgText {
+    margin: 0;
+    color: var(--code-bg);
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+@media (min-width: 992px) {
+    .iconsBox>.insideBox {
+        width: 14.285714%;
+    }
+}
+
+@media (max-width: 1200px) {
+    .iconsHeadContainer {
+        padding-block: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .iconsHeadContainer {
+        padding: 16px 8px;
+    }
+
+    .iconsBox {
+        --bs-gutter-x: 1rem;
+        --bs-gutter-y: 1rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .svgText {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 320px) {
+    .svgText {
+        font-size: 11px;
+    }
+}

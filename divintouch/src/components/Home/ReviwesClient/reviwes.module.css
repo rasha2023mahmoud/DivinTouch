@@ -1,0 +1,139 @@
+.reviwesSection {
+    width: 100%;
+    overflow-x: clip;
+    padding: 5rem 48px;
+}
+
+.reviwesSection :global(.masked-heading) {
+    overflow-x: clip;
+}
+
+.cardsContainers {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 324px));
+    justify-content: center;
+    gap: 24px;
+    width: 100%;
+    max-width: 1368px;
+    margin-inline: auto;
+}
+
+.reviwesCard {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    height: 333px;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+    background: #f8f8f8;
+    transition: transform 350ms ease, box-shadow 350ms ease;
+    border-radius: 16px;
+}
+
+.reviwesCard:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+.reviweDesc {
+    margin: 0;
+    color: rgb(51, 51, 51);
+    opacity: 1;
+    font-size: 16px;
+    text-align: left;
+}
+
+.clientInfoRow {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+}
+
+.imgSide {
+    flex: 0 0 100px;
+    width: 100px;
+    height: 100px;
+    overflow: hidden;
+    border-radius: 50%;
+}
+
+.clientImages {
+    display: block;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.clientText {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+}
+
+.clientInfo {
+    margin: 0;
+    font-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.clientLocation {
+    opacity: 1;
+    overflow: hidden;
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.styleStarts {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    color: #f0ad00;
+    font-size: 14px;
+}
+
+@media (max-width: 1200px) {
+    .reviwesSection {
+        padding-inline: 36px;
+    }
+
+    .cardsContainers {
+        grid-template-columns: repeat(2, minmax(0, 324px));
+    }
+}
+
+@media (max-width: 992px) {
+    .reviwesSection {
+        padding-block: 4rem;
+        padding-inline: 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .reviwesSection {
+        padding: 3rem 16px;
+    }
+
+    .cardsContainers {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 324px;
+    }
+}
+
+@media (max-width: 420px) {
+    .reviwesSection {
+        padding-block: 2.5rem;
+        padding-inline: 12px;
+    }
+
+    .clientInfoRow {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}

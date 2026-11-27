@@ -1,0 +1,315 @@
+.banner {
+    width: 100%;
+    max-height: 750px;
+    background-color: var(--theme_highlight_color);
+    display: flex;
+    align-items: stretch;
+}
+
+.leftSide {
+    width: 50%;
+    padding: clamp(1.5rem, 6vw, 6rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.leftSide h1 {
+    width: min(100%, 12ch);
+    font-size: 4.5rem;
+    line-height: 1.1;
+    text-align: start;
+    font-weight: 400
+}
+
+.leftSide p {
+    width: min(100%, 60ch);
+    font-size: 16px;
+    line-height: 1.1;
+    text-align: start;
+
+}
+
+.leftSide :global(.btn) {
+    color: var(--white_color) !important;
+    background-color: var(--black_color);
+    border-color: var(--black_color);
+}
+
+.leftSide :global(.btn):hover,
+.leftSide :global(.btn):active,
+.leftSide :global(.btn):focus {
+    color: var(--white_color) !important;
+    background-color: var(--theme_color) !important;
+    border-color: var(--theme_color) !important;
+}
+
+.rightSide {
+    width: 50%;
+    max-height: 750px;
+    position: relative;
+    overflow: hidden;
+}
+
+.heroTilt {
+    width: 100%;
+    max-height: 750px;
+}
+
+.heroImage {
+    display: block;
+    width: 100%;
+    max-height: 750px;
+    height: 100%;
+    object-fit: contain;
+}
+
+.firstImage {
+    position: absolute;
+    left: 0;
+    bottom: 3%;
+    width: 248px;
+    height: 50%;
+    object-fit: contain;
+    translate: -150% 0;
+    transition: translate 1s ease-out;
+}
+
+.secondImage {
+    position: absolute;
+    left: 45%;
+    bottom: 3%;
+    width: 180px;
+    translate: 0 -100vh;
+    transition: translate 1s ease-out;
+}
+
+.productBadge {
+    position: absolute;
+    z-index: 4;
+    left: 20%;
+    top: 54%;
+    min-width: 220px;
+    height: auto;
+    padding: 1rem 1.25rem;
+    border-radius: 16px;
+    --bs-bg-opacity: 1;
+    background-color: rgba(var(--bs-white-rgb), var(--bs-bg-opacity)) !important;
+    color: var(--black_color);
+    font-weight: 600;
+    box-shadow: var(--bs-box-shadow) !important;
+    white-space: normal;
+}
+
+.productBadge h6 {
+    margin: 0 0 0.75rem;
+    color: inherit;
+    font-weight: inherit;
+}
+
+.priceRow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.salePrice {
+    color: var(--black_color);
+}
+
+.originPrice {
+    color: var(--bs-secondary-color);
+    text-decoration: line-through;
+}
+
+.rating {
+    color: var(--bs-warning);
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+}
+
+.isVisible .firstImage,
+.isVisible .secondImage {
+    translate: 0 0;
+}
+
+.isVisible .secondImage {
+    animation: secondImageSpin 12s linear 1s infinite;
+}
+
+@keyframes secondImageSpin {
+    to {
+        rotate: 360deg;
+    }
+}
+
+@media (max-width: 1200px) {
+    .leftSide {
+        padding: clamp(2rem, 5vw, 4rem);
+    }
+
+    .leftSide h1 {
+        font-size: clamp(3.25rem, 5vw, 4rem);
+    }
+
+    .firstImage {
+        width: 220px;
+    }
+
+    .secondImage {
+        width: 160px;
+    }
+
+    .productBadge {
+        left: 14%;
+        min-width: 200px;
+    }
+}
+
+@media (max-width: 992px) {
+    .banner {
+        max-height: none;
+        flex-direction: column;
+    }
+
+    .leftSide,
+    .rightSide {
+        width: 100%;
+    }
+
+    .leftSide {
+        align-items: center;
+        padding: 3.5rem 2.5rem;
+        text-align: center;
+    }
+
+    .leftSide h1,
+    .leftSide p {
+        width: 100%;
+        text-align: center;
+    }
+
+    .leftSide h1 {
+        max-width: 14ch;
+        font-size: clamp(3rem, 8vw, 3.75rem);
+    }
+
+    .rightSide {
+        height: 560px;
+    }
+}
+
+@media (max-width: 768px) {
+    .leftSide h1 {
+        font-size: clamp(2.5rem, 10vw, 4.5rem);
+    }
+
+    .rightSide {
+        height: min(100vw, 600px);
+    }
+
+    .firstImage {
+        width: 190px;
+    }
+
+    .secondImage {
+        width: 140px;
+    }
+
+    .productBadge {
+        left: 10%;
+        top: 52%;
+        min-width: 180px;
+        padding: 0.85rem 1rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .leftSide {
+        padding: 2.5rem 1.25rem;
+    }
+
+    .leftSide h1 {
+        max-width: 12ch;
+        font-size: clamp(2.25rem, 12vw, 3rem);
+        line-height: 1.05;
+    }
+
+    .leftSide p {
+        font-size: 15px;
+        line-height: 1.35;
+    }
+
+    .rightSide {
+        height: 420px;
+    }
+
+    .firstImage {
+        width: 150px;
+        height: 45%;
+    }
+
+    .secondImage {
+        left: 48%;
+        width: 125px;
+    }
+
+    .productBadge {
+        left: 5%;
+        top: 50%;
+        width: min(220px, 90%);
+        min-width: 0;
+    }
+}
+
+@media (max-width: 320px) {
+    .leftSide {
+        padding: 2rem 1rem;
+    }
+
+    .leftSide h1 {
+        font-size: 2rem;
+    }
+
+    .leftSide p {
+        font-size: 14px;
+    }
+
+    .rightSide {
+        height: 360px;
+    }
+
+    .firstImage {
+        width: 120px;
+    }
+
+    .secondImage {
+        width: 105px;
+    }
+
+    .productBadge {
+        width: calc(100% - 2rem);
+        left: 1rem;
+        padding: 0.75rem;
+    }
+
+    .productBadge h6 {
+        font-size: 14px;
+    }
+}
+
+/* لتقيل تأثير الحركة في الشاشات الصغيرة */
+@media (prefers-reduced-motion: reduce) {
+
+    .firstImage,
+    .secondImage {
+        translate: 0 0;
+        transition: none;
+    }
+
+    .isVisible .secondImage {
+        animation: none;
+    }
+}

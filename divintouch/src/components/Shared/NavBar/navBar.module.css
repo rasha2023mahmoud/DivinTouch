@@ -1,0 +1,84 @@
+.bg-body-tertiary {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    background-color: var(--bs-gray-200);
+}
+
+.linkStyle {
+    display: flex;
+    justify-content: space-between;
+    width: 250px;
+    margin: 15px;
+    align-items: center;
+    color: var(--bs-dark);
+    font-weight: 600;
+    font-size: 18px;
+    text-decoration: none;
+    padding: 10px 15px 10px 0px;
+    border-radius: 16px;
+    transition: 0.3s;
+
+}
+
+.linkStyle:hover {
+    background-color: var(--bs-info);
+    padding: 15px;
+    font-weight: bold;
+}
+
+.navBtns,
+#basic-nav-dropdown {
+    color: var(--bs-dark) !important;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navBtns:hover,
+#basic-nav-dropdown:hover {
+    font-weight: bold;
+    color: var(--bs-success) !important
+}
+
+.shopTitle {
+    text-transform: uppercase !important;
+    font-size: 1rem;
+    padding: 10px 15px 10px 0px;
+    color: var(--bs-secondary-text-emphasis);
+    margin: 15px;
+}
+
+.searchWrapper {
+    position: relative;
+}
+
+.submitSearch {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    font-size: 14px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.searchInput {
+    padding-right: 36px;
+}
+
+@media (max-width: 992px) {
+    .formClass {
+        width: 100%;
+    }
+
+    .formRow {
+        width: 100%;
+        flex-direction: column !important;
+        align-items: center;
+    }
+
+    .linkStyle {
+        width: auto
+    }
+}

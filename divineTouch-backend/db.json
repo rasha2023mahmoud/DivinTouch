@@ -1,0 +1,231 @@
+{
+  "home": {
+    "heroBanner": [
+      {
+        "heroImg": "https://res.cloudinary.com/rxnpsfbv/image/upload/f_auto,q_auto/hero-girl-img",
+        "firstImg": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795202418/first-img.png",
+        "secondImg": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795202596/second-img.png"
+      }
+    ],
+    "categories": [
+      {
+        "id": 1,
+        "title": "SkinCare",
+        "prefix": "skinCare",
+        "img": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795202935/skinCare-1.png",
+        "description": "Gentle Hydration Eye Cream",
+        "salePrice": "120$",
+        "originalPrice": "140$"
+      },
+      {
+        "id": 2,
+        "title": "SkinCare",
+        "prefix": "skinCare",
+        "img": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795202991/skinCare-2.png",
+        "description": "Nourishing Probiotic mask",
+        "salePrice": "120$",
+        "originalPrice": "140$"
+      },
+      {
+        "id": 3,
+        "title": "SkinCare",
+        "prefix": "skinCare",
+        "img": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795203045/skinCare-3.png",
+        "description": "Blissful Botanical cleanser",
+        "salePrice": "120$",
+        "originalPrice": "140$"
+      },
+      {
+        "id": 4,
+        "title": "BodyCare",
+        "prefix": "bodyCare",
+        "img": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795199366/bodyCare-1.png",
+        "description": "Eco Frindly Body Scrub",
+        "salePrice": "120$",
+        "originalPrice": "140$"
+      },
+      {
+        "id": 5,
+        "title": "HairCare",
+        "prefix": "hairCare",
+        "img": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795203208/hairCare-1.png",
+        "description": "Extra strong Hold Hair Gel",
+        "salePrice": "120$",
+        "originalPrice": "140$"
+      },
+      {
+        "id": 6,
+        "title": "MakeUp",
+        "prefix": "makeUp",
+        "img": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795203280/make-up.png",
+        "description": "Serum Foundation For Oily skin",
+        "salePrice": "120$",
+        "originalPrice": "140$"
+      }
+    ],
+    "productDetails": [
+      {
+        "id": 1,
+        "cat-prefix": "skinCare",
+        "hero-img-details": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795203326/product-detail-7.png",
+        "relatedImg1": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795203392/product-detail-11.png",
+        "relatedImg2": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795203440/product-detail-12.png",
+        "relatedImg3": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795203487/product-details-1.png",
+        "relatedImg4": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795203539/product-details-6.png",
+        "sku": " 364215375135191",
+        "price": "$20.00",
+        "product-detail": "Blissful Botanical Cleanser description. I'm a great place to add more details about your product such as sizing, material, care instructions and cleaning instructions.",
+        "productInfo": "Our botanical cleanser gently removes impurities while leaving the skin feeling fresh and hydrated.",
+        "policy": "We accept returns within 30 days of delivery. Products must be unused and in their original packaging.",
+        "shippingInfo": "Oders are processed within 1–2 business days. Delivery times vary depending on your location."
+      }
+    ],
+    "chooseYourLook": [
+      {
+        "id": 1,
+        "title": "Perfectly Curated Skincare Routines",
+        "descriptionProduct": "Discover luxurious skincare sets crafted to cleanse, hydrate, and rejuvenate, perfect for gifting a complete skincare regimen",
+        "cat_prefix": "SkinCareSits",
+        "img": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795203585/chooseLook-1.jpg"
+      },
+      {
+        "id": 2,
+        "title": "Glamorous Looks in One Package",
+        "descriptionProduct": "Explore makeup sets featuring everything needed for stunning looks, from vibrant eyeshadow palettes to comprehensive face kits.",
+        "cat_prefix": "MakeUpSits",
+        "img": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795203622/chooseLook-2.jpg"
+      },
+      {
+        "id": 3,
+        "title": "Beauty on the Go",
+        "descriptionProduct": "Embrace convenience with travel-sized sets, containing mini essentials for maintaining radiance wherever you wander.",
+        "cat_prefix": "BodyCareSits",
+        "img": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795203622/chooseLook-2.jpg"
+      }
+    ],
+    "discoverOurCraft": [
+      {
+        "id": 1,
+        "title": "Quality Ingredients",
+        "descritionCraft": "Crafted with precision, our formulations feature high-quality ingredients for effective, luxurious skincare.",
+        "img": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795203733/craft-2.png"
+      },
+      {
+        "id": 2,
+        "title": "Sustainable Sourcing",
+        "descritionCraft": "We source natural ingredients ethically, ensuring our products are kind to both your skin and the planet.",
+        "img": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795203787/craft-1.png"
+      },
+      {
+        "id": 3,
+        "title": "Join Our Journey",
+        "descritionCraft": "Explore our commitment to sustainability and craftsmanship, guiding us towards a beautiful, sustainable future.",
+        "img": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795203836/craft-4.png"
+      },
+      {
+        "id": 4,
+        "title": "Craftsmanship",
+        "descritionCraft": "Our products are created by dedicated experts, ensuring every detail meets our standards of excellence.",
+        "img": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795203878/craft-3.png"
+      }
+    ],
+    "discoverReviwes": [
+      {
+        "id": 1,
+        "reviwe": "I can't get enough of the Vegan Luxe Lipstick. The colors are stunning, and it stays on all day. It's great to find a product that's both beautiful and ethical.",
+        "imgReview": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795203928/review-1.jpg",
+        "name": "Maria Garcia",
+        "country": "Barcelona, Spain"
+      },
+      {
+        "id": 2,
+        "reviwe": "The Blissful Botanical Cleanser is amazing. It leaves my skin feeling so clean and fresh without irritation. Plus, I love that it's made with natural ingredients.",
+        "imgReview": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795203968/review-2.jpg",
+        "name": "Sophia Lee",
+        "country": "Sydney, Australia"
+      },
+      {
+        "id": 3,
+        "reviwe": "I've been using the Pure Radiance Serum for a few weeks now, and the difference is incredible. My skin is smoother, and I've received so many compliments!",
+        "imgReview": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795204017/review-3.jpg",
+        "name": "Emma Williams",
+        "country": "London, UK"
+      },
+      {
+        "id": 4,
+        "reviwe": "DivineTouch has transformed my skincare routine. My skin feels healthier and looks more radiant than ever. I love that the products are cruelty-free and vegan!",
+        "imgReview": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795204058/review-4.jpg",
+        "name": "Sarah Johnson",
+        "country": "New York, USA"
+      }
+    ],
+    "followUs": [
+      {
+        "id": 1,
+        "link": "https://www.instagram.com/?e=1348020",
+        "followImg": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795204114/instagram-1.jpg"
+      },
+      {
+        "id": 2,
+        "link": "https://www.instagram.com/?e=1348020",
+        "followImg": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795204158/instagram-2.jpg"
+      },
+      {
+        "id": 3,
+        "link": "https://www.instagram.com/?e=1348020",
+        "followImg": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795204201/instagram-3.jpg"
+      },
+      {
+        "id": 4,
+        "link": "https://www.instagram.com/?e=1348020",
+        "followImg": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795204239/instagram-4.jpg"
+      },
+      {
+        "id": 5,
+        "link": "https://www.instagram.com/?e=1348020",
+        "followImg": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795204291/instagram-5.jpg"
+      },
+      {
+        "id": 6,
+        "link": "https://www.instagram.com/?e=1348020",
+        "followImg": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795204335/instagram-6.jpg"
+      }
+    ]
+  },
+  "about": [
+    {
+      "id": 1,
+      "team-name": "Anna Oliver",
+      "position": "Co-Founder",
+      "teamImg": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795204667/team-1.jpg"
+    },
+    {
+      "id": 2,
+      "team-name": "Wendy Piper",
+      "position": "Founder",
+      "teamImg": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795204717/team-2.jpg"
+    },
+    {
+      "id": 3,
+      "team-name": "Julia Fisher",
+      "position": "Creative Head",
+      "teamImg": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795204761/team-3.jpg"
+    }
+  ],
+  "missionAndVision": [
+    {
+      "id": 1,
+      "text": "This is a space to share more about the business: who's behind it, what it does and what this site has to offer. It's an opportunity to tell the story behind the business or describe a special service or product it offers. You can use this section to share the company history or highlight a particular feature that sets it apart from competitors.",
+      "missionImg": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795204821/mission-img.png"
+    },
+    {
+      "id": 1,
+      "text": "This is a space to share more about the business: who's behind it, what it does and what this site has to offer. It's an opportunity to tell the story behind the business or describe a special service or product it offers. You can use this section to share the company history or highlight a particular feature that sets it apart from competitors.",
+      "missionImg": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795204862/vision-img.png"
+    }
+  ],
+  "wishList": [],
+  "orders": [],
+  "users": [],
+  "login": []
+}
