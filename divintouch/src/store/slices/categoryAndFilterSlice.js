@@ -7,6 +7,13 @@ import {
 export const fetchCategoryData = createAsyncThunk(
     "category/fetchCategoryData",
     loadCategoryData,
+    {
+        // لضمان عدم تكرار الطلب في الريدوكس عند التنقل بين الصفحات 
+        condition: (_, { getState }) => {
+            const { categoryState } = getState().category;
+            return categoryState !== "loading" && categoryState !== "succeeded";
+        },
+    },
 );
 
 export const fetchFilterOptions = createAsyncThunk(
@@ -30,7 +37,16 @@ const initialState = {
 const categorySlice = createSlice({
     name: 'category',
     initialState,
-    reducers: {},
+    // لضمان عدم تكرار الطلب في الريدوكس عند التنقل بين الصفحات 
+
+    reducers: {
+        resetCategoryState: (state) => {
+            state.categoryState = 'idle';
+            state.categoryError = null;
+            state.categoryData = [];
+            state.products = [];
+        }
+    },
     // category status
     extraReducers: (builder) => {
         builder.addCase(fetchCategoryData.pending, (state) => {
@@ -64,5 +80,7 @@ const categorySlice = createSlice({
 
     }
 });
+
+export const { resetCategoryState } = categorySlice.actions;
 
 export default categorySlice.reducer;

@@ -5,9 +5,6 @@ import ButtonToolbar from 'react-bootstrap/ButtonToolbar';
 import { FiFilter } from "react-icons/fi";
 import { useForm } from "react-hook-form"
 import CardDetails from "@/components/Home/ProductCard/CardDetails";
-import { fetchCategoryData } from "@/store/slices/categoryAndFilterSlice";
-import { useDispatch, useSelector } from "react-redux"
-import { useEffect } from "react";
 import { useMemo } from "react";
 
 function getProductPrice(product) {
@@ -20,11 +17,6 @@ function isBestSeller(product) {
 }
 
 export default function CategoriesPage({ products = [], onOpenFilters, filtersOpen }) {
-    const dispatch = useDispatch();
-    const categoryStates = useSelector((state) => state.category);
-    useEffect(() => {
-        dispatch(fetchCategoryData(categoryStates));
-    }, [dispatch, categoryStates])
     const { register, handleSubmit, watch } = useForm({
         defaultValues: { sortBy: "featured" },
     });
@@ -68,7 +60,7 @@ export default function CategoriesPage({ products = [], onOpenFilters, filtersOp
                             Filters
                         </Button>
                         <span className={styles.counterText}>
-                            Showing {sortedProducts.length === 1} products from {sortedProducts.length}
+                            Showing {sortedProducts.length == 0 ? 0 : sortedProducts.length} products from {sortedProducts.length} .
                         </span>
                     </div>
                     <form className={styles.sortForm} onSubmit={handleSubmit(onSubmit)}>
