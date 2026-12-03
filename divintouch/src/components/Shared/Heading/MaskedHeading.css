@@ -71,13 +71,14 @@
 }
 
 .masked-heading__spot--tone {
-    background: #808080;
+    background: var(--theme_color) !important;
     mix-blend-mode: saturation;
 }
 
 .masked-heading__spot--shade {
     background: #000;
     opacity: 0.55;
+    color: var(--theme_color) !important;
 }
 
 .masked-heading__outline {

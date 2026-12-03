@@ -56,7 +56,7 @@
 }
 
 .productImg:hover {
-    transform: scale(1.05);
+    transform: scale(1.15);
 }
 
 .producttite {
@@ -88,6 +88,11 @@
 .stylesRating {
     color: var(--bs-warning);
     letter-spacing: 0.05em;
+}
+
+.stylesQuantity {
+    font-size: 13px;
+    color: var(--bs-gray-600);
 }
 
 @media (max-width: 1200px) {
@@ -144,7 +149,7 @@
     }
 
     .producttite {
-        font-size: 20px;
+        font-size: 16px;
         line-height: 1.3;
     }
 

@@ -13,7 +13,8 @@ import 'swiper/css/navigation';
 import { useSelector } from "react-redux";
 
 export default function ProductCard() {
-    const categories = useSelector((state) => state.home.categories)
+    const categories = useSelector((state) => state.home.categories);
+
     return (
         <div className={ArrivalsSection}>
             <Swiper

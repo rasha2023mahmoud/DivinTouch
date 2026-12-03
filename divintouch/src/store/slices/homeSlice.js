@@ -18,7 +18,7 @@ const homeSlice = createSlice({
         productDetails: [],
         chooseYourLook: [],
         discoverOurCraft: [],
-        discoverReviwes: "all",
+        discoverReviwes: [],
         followUs: [],
         selectedCategory: 'all',
         status: 'idle',

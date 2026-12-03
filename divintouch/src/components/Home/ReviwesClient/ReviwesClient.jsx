@@ -13,7 +13,7 @@ export default function ReviwesClient() {
         <div className={reviwesSection}>
             <Heading HeaderText="Hear What Our Customers Are Saying" />
             <div className={cardsContainers}>
-                {discoverReviwes.map((items) => (
+                {Array.isArray(discoverReviwes) && discoverReviwes.map((items) => (
                     <ReviwesDetails
                         key={items.id}
                         reviweDescription={items.reviwe}

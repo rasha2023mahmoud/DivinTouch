@@ -1,8 +1,11 @@
-.bg-body-tertiary {
-    position: sticky;
+.navBar {
+    position: fixed;
     top: 0;
+    right: 0;
+    left: 0;
     z-index: 1020;
-    background-color: var(--bs-gray-200);
+    width: 100%;
+    box-shadow: 5px 5px 0 #9ca3af7d;
 }
 
 .linkStyle {
@@ -22,9 +25,10 @@
 }
 
 .linkStyle:hover {
-    background-color: var(--bs-info);
+    background-color: var(--theme_color);
     padding: 15px;
     font-weight: bold;
+    color: var(--theme_lighter_color)
 }
 
 .navBtns,

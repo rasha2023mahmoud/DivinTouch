@@ -103,6 +103,10 @@
 
 body {
   margin: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  background-color: var(--bs-secondary-bg-subtle);
 }
 
 #root {
@@ -115,4 +119,5 @@ body {
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
+  overflow-x: hidden;
 }

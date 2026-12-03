@@ -4,6 +4,7 @@
     background-color: var(--theme_highlight_color);
     display: flex;
     align-items: stretch;
+    position: sticky
 }
 
 .leftSide {

@@ -7,7 +7,6 @@ const { followSection, paragraphContainer, cardsRow } = styles;
 import { useSelector } from "react-redux";
 export default function FollowUs() {
     const followUs = useSelector((state) => state.home.followUs);
-    // console.log('Value of followUs:', followUs, 'Type:', typeof followUs);
     return (
         <section className={followSection}>
             <Heading HeaderText="Follow Us on Instagram @DivineTouchBeauty" />

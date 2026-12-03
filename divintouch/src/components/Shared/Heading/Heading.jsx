@@ -24,6 +24,7 @@ export default function Heading({ HeaderText }) {
                 text={HeaderText}
                 mediaType="image"
                 src={headingMedia}
+                tint="var(--theme_color)"
                 fillScale={1.5}
                 fontSize={fontSize}
                 parallax={36}

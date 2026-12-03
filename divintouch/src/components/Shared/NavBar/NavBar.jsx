@@ -12,6 +12,7 @@ import { NavLink } from "react-router-dom";
 // style
 import styles from "./navBar.module.css";
 const { linkStyle,
+    navBar,
     shopTitle,
     searchWrapper,
     searchInput,
@@ -29,7 +30,7 @@ import { CiSearch } from "react-icons/ci";
 
 export default function NavBar() {
     return (
-        <Navbar expand="lg" className="bg-body-tertiary">
+        <Navbar expand="lg" className={`${navBar} bg-body-tertiary`}>
             <Container>
                 <Navbar.Brand as={NavLink} to="/">
                     <img src={logo} alt="logo" />
@@ -41,20 +42,20 @@ export default function NavBar() {
                         <Nav.Link className={navBtns} as={NavLink} to="/about-us">About Us</Nav.Link>
                         <NavDropdown className={navBtns} title="Shop" id="basic-nav-dropdown">
                             <h3 className={shopTitle}>Shop Categories</h3>
-                            <NavDropdown.Item as={NavLink} to="/shop-categories/skin-care" className={linkStyle}>
+                            <NavDropdown.Item as={NavLink} to="/shop-categories/SkinCare" className={linkStyle}>
                                 Skin Care
                                 <span><FaLongArrowAltRight /></span>
                             </NavDropdown.Item>
-                            <NavDropdown.Item as={NavLink} to="/shop-categories/make-up" className={linkStyle}>
+                            <NavDropdown.Item as={NavLink} to="/shop-categories/makeUp" className={linkStyle}>
                                 Make Up
                                 <span><FaLongArrowAltRight /></span>
                             </NavDropdown.Item>
-                            <NavDropdown.Item as={NavLink} to="/shop-categories/hair-care" className={linkStyle}>
+                            <NavDropdown.Item as={NavLink} to="/shop-categories/hairCare" className={linkStyle}>
                                 Hair Care
                                 <span><FaLongArrowAltRight /></span>
                             </NavDropdown.Item>
                             <NavDropdown.Divider />
-                            <NavDropdown.Item as={NavLink} to="/shop-categories/body-care" className={linkStyle}>
+                            <NavDropdown.Item as={NavLink} to="/shop-categories/bodyCare" className={linkStyle}>
                                 Body Care
                                 <span><FaLongArrowAltRight /></span>
                             </NavDropdown.Item>

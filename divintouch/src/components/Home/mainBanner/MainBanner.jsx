@@ -7,7 +7,8 @@ import { useEffect, useRef, useState } from "react";
 import { useSelector } from "react-redux";
 const { leftSide, rightSide, salePrice, originPrice } = styles;
 export default function MainBanner() {
-    const heroBanner = useSelector((state) => state.home.heroBanner?.[0])
+    const heroBanner = useSelector((state) => state.home.heroBanner?.[0]);
+
     const bannerRef = useRef(null);
     const [isVisible, setIsVisible] = useState(false);
 
@@ -32,8 +33,8 @@ export default function MainBanner() {
             className={`${styles.banner} ${isVisible ? styles.isVisible : ""}`}
         >
             <div className={leftSide}>
-                <h1>Unveil Your Natural, Radiant Glow</h1>
-                <p>Elevate your skincare routine with DivineTouch. Experience the perfect blend of nature and science for flawless, glowing skin.</p>
+                <h1>{heroBanner?.bannerTitle}</h1>
+                <p>{heroBanner?.bannerdiscription}</p>
                 <Button variant="dark">Shop Now</Button>
             </div>
             <div className={rightSide}>
