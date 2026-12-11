@@ -8,7 +8,14 @@ const Home = lazy(() => import("@/pages/Home"));
 const AboutUs = lazy(() => import("@/pages/AboutUs"));
 const Error = lazy(() => import("@/pages/Error"));
 const ShopCategories = lazy(() => import("@/pages/ShopCategoriesPage/ShopCategories"));
+const ProductPageDetails = lazy(() => import("@/components/ProductDetailsPage/ProductPageDetails"));
+const RegisterPage = lazy(() => import("@/pages/RegisterPage"));
+const LoginPage = lazy(() => import("@/pages/LoginPage"));
+const WishListPage = lazy(() => import("@/pages/WishListPage"))
+import ProductDetaislsSkeleton from "@/components/Skeleton/ProductDetaislsSkeleton";
+import RegisterFormSkeleton from "@/components/Skeleton/RegisterFormSkeleton";
 import loadingAnimation from "@/assets/lottieHandler/loading.json";
+import LoginFormSkeleton from "@/components/Skeleton/LoginFormSkeleton";
 
 function LottieHandler() {
     return (
@@ -38,7 +45,7 @@ function LottieHandler() {
         </div>
     );
 }
-
+// animation loading between pages
 function NavigationStateHandler() {
     const location = useLocation();
     const previousLocationKey = useRef(location.key);
@@ -88,6 +95,22 @@ const router = createBrowserRouter([
                 element: <AboutUs />
             },
             {
+                path: "register",
+                element: (
+                    <Suspense fallback={<RegisterFormSkeleton />}>
+                        <RegisterPage />
+                    </Suspense>
+                )
+            },
+            {
+                path: "logIn",
+                element: (
+                    <Suspense fallback={<LoginFormSkeleton />}>
+                        <LoginPage />
+                    </Suspense>
+                )
+            },
+            {
                 path: "shop-categories/:prefix",
                 element: <ShopCategories />
                 ,
@@ -103,6 +126,22 @@ const router = createBrowserRouter([
                     }
                     return true;
                 }
+            },
+            {
+                path: "/product/:productId",
+                element: (
+                    <Suspense fallback={<ProductDetaislsSkeleton />}>
+                        <ProductPageDetails />
+                    </Suspense>
+                )
+            },
+            {
+                path: "wishList",
+                element: (
+                    <Suspense >
+                        <WishListPage />
+                    </Suspense>
+                )
             }
 
         ]

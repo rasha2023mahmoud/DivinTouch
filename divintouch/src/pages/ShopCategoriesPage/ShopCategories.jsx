@@ -1,6 +1,6 @@
 import { Offcanvas } from "react-bootstrap";
 import { lazy, Suspense } from "react";
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { Lottie } from 'lottie-react';
@@ -53,18 +53,24 @@ function getProductPrice(product) {
 
 export default function ShopCategories() {
     const [showFilters, setShowFilters] = useState(false);
+    const { prefix: categoryName } = useParams();
     const [filters, setFilters] = useState(initialFilters);
-    const { categoryName } = useParams();
+    const priceRangeInitialized = useRef(false);
     const dispatch = useDispatch();
     const {
         categoryState = "idle",
-        products = [],
+        products =[],
         categoryError = null,
         filterOptions = {},
         filterStatus = "idle",
         filterError = null,
     } = useSelector((state) => state.category ?? {});
 
+    /* هنا بنعمل useEffect عشان نجيب البيانات من الاند بوينت تبع الكاتيجوري ونعرضها في الصفحة
+    وهي اللي بتمرر البيانات لملف الفلتر ولملف عرض الكاتيجوري وبالتالي مش محتاجين نعمل استيراد لملف 
+    slice 
+    في ملف الكاتيجوري والفلتر مرة اخرى 
+    */
     useEffect(() => {
         if (categoryName) {
             dispatch(fetchCategoryData(categoryName));
@@ -72,14 +78,26 @@ export default function ShopCategories() {
     }, [categoryName, dispatch]);
 
     useEffect(() => {
-        if (
-            filterStatus === 'idle'
-            || (filterStatus === 'succeeded'
-                && (!Array.isArray(filterOptions.Categories) || filterOptions.Categories.length === 0))
-        ) {
+        if (filterStatus === "idle") {
             dispatch(fetchFilterOptions());
         }
-    }, [filterStatus, filterOptions, dispatch]);
+    }, [filterStatus, dispatch]);
+
+    useEffect(() => {
+        if (filterStatus !== "succeeded" || priceRangeInitialized.current) {
+            return;
+        }
+
+        const priceRange = Array.isArray(filterOptions.Price) && filterOptions.Price.length === 2
+            ? filterOptions.Price
+            : initialFilters.price;
+
+        priceRangeInitialized.current = true;
+        setFilters((currentFilters) => ({
+            ...currentFilters,
+            price: [...priceRange],
+        }));
+    }, [filterOptions.Price, filterStatus]);
 
     const visibleProducts = useMemo(() => {
         const productList = Array.isArray(products) ? products : [];
@@ -95,6 +113,10 @@ export default function ShopCategories() {
             return matchesSelectedOptions(
                 product,
                 ["category", "categoryName", "categories", "value"],
+                [categoryName],
+            ) && matchesSelectedOptions(
+                product,
+                ["category", "categoryName", "categories", "value"],
                 filters.categories,
             ) && matchesSelectedOptions(
                 product,
@@ -106,7 +128,7 @@ export default function ShopCategories() {
                 filters.productTypes,
             );
         });
-    }, [products, filters]);
+    }, [products, filters, categoryName]);
 
     const filterProps = {
         filters,
@@ -114,7 +136,6 @@ export default function ShopCategories() {
         onFiltersChange: setFilters,
         filterStatus,
         filterError,
-        initialCategory: categoryName,
     };
 
     return (
@@ -148,11 +169,12 @@ export default function ShopCategories() {
                                 إعادة المحاولة
                             </button>
                         </div>
+                    ) : categoryState === "loading" ? (
+                        <CategoriesPageSkeleton />
                     ) : (
                         <Suspense fallback={<CategoriesPageSkeleton />}>
                             <CategoriesPage
                                 products={visibleProducts}
-                                loading={categoryState === "loading"}
                                 onOpenFilters={() => setShowFilters(true)}
                                 filtersOpen={showFilters}
                             />

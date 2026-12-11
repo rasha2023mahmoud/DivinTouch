@@ -3,7 +3,14 @@ import Button from "react-bootstrap/Button";
 import { Controller, useForm } from "react-hook-form";
 import { useEffect, useMemo } from "react";
 import styles from "./categoriesPage.module.css";
-
+/**
+ هنا مش بنعمل اي استيراد لملف 
+ slice 
+ لانه البيانات معمول لها reRender
+ تلقائي من تطبيق redux Toolkit 
+ وقيم الاند بوينت تم تمريرها في صورة props
+ parent component في ملف 
+ */
 const FALLBACK_PRICE = [0, 500];
 
 function getPriceRange(filterOptions) {
@@ -11,14 +18,13 @@ function getPriceRange(filterOptions) {
         ? filterOptions.Price
         : FALLBACK_PRICE;
 }
-
-function getInitialFilters(filters, initialCategory, priceRange) {
+/*
+ الدالة الثانية عبارة عن ارجاع بنود الاند بوينت سواء كانا categories, skinTypes, productTypes, priceRange
+ وفي حالة كانت لا توجد بيانات ترجع مصفوفة فارغة 
+*/
+function getInitialFilters(filters, priceRange) {
     return {
-        categories: filters?.categories?.length
-            ? [...filters.categories]
-            : initialCategory
-                ? [initialCategory]
-                : [],
+        categories: [...(filters?.categories ?? [])],
         skinTypes: [...(filters?.skinTypes ?? [])],
         productTypes: [...(filters?.productTypes ?? [])],
         price: Array.isArray(filters?.price) && filters.price.length === 2
@@ -26,7 +32,10 @@ function getInitialFilters(filters, initialCategory, priceRange) {
             : [...priceRange],
     };
 }
-
+/*
+ الدالة الثالثة والرابعة عبارة عن ارجاع قيمة البند سواء كان 
+ string او object        
+*/
 function getOptionValue(option) {
     return typeof option === "string" ? option : option?.value ?? "";
 }
@@ -34,9 +43,11 @@ function getOptionValue(option) {
 function getOptionLabel(option) {
     return typeof option === "string" ? option : option?.label ?? option?.value ?? "";
 }
+/*
+بنرجع في الكومبونند تبع الفلتر كل الباراميتر السابقة للدوال السابقة ك براميتر للدالة الاصلية التابعة للفلتر بالكامل  
+*/
 
 export default function CategoryFilters({
-    initialCategory,
     filters,
     filterOptions = {},
     onFiltersChange,
@@ -53,6 +64,7 @@ export default function CategoryFilters({
         {
             name: "skinTypes",
             title: "Skin Types",
+            // Array.isArray نفس فكرة  map.
             options: Array.isArray(filterOptions?.SkinTypes) ? filterOptions.SkinTypes : [],
         },
         {
@@ -63,12 +75,12 @@ export default function CategoryFilters({
     ], [filterOptions]);
 
     const { control, handleSubmit, reset, getValues } = useForm({
-        defaultValues: getInitialFilters(filters, initialCategory, priceRange),
+        defaultValues: getInitialFilters(filters, priceRange),
     });
 
     useEffect(() => {
-        reset(getInitialFilters(filters, initialCategory, priceRange));
-    }, [filters, initialCategory, priceRange, reset]);
+        reset(getInitialFilters(filters, priceRange));
+    }, [filters, priceRange, reset]);
 
     const applyFilters = (data) => {
         onFiltersChange?.({

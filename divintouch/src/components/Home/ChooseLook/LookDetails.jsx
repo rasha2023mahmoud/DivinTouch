@@ -1,11 +1,12 @@
 import styles from "./chooseLook.module.css";
 import { Button } from "react-bootstrap";
+import { Link } from "react-router-dom";
 const { lookCard, lookOverlay,
     upperOverlay, lowerOverlay, imgLook } = styles;
 import MaskedHeading from './MaskedHeading';
 import FoldText from '../Craft/Animation/FoldText';
 
-export default function LookDetails({ lookImg, lookTitle, lookDescription, btnText }) {
+export default function LookDetails({ lookImg, lookTitle, lookDescription, btnText, categoryPrefix }) {
     return (
         <div className={lookCard}>
             <img className={imgLook} src={lookImg} alt="look-images" />
@@ -54,7 +55,7 @@ export default function LookDetails({ lookImg, lookTitle, lookDescription, btnTe
                     />
                 </div>
                 <div className={lowerOverlay}>
-                    <Button variant="dark">
+                    <Button as={Link} to={`/shop-categories/${categoryPrefix}`} variant="dark">
                         <FoldText
                             text={btnText}
                             foldStyle="blinds"

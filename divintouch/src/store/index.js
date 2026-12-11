@@ -12,10 +12,16 @@ import {
 import storage from "redux-persist/es/storage";
 import homeReducer from "./slices/homeSlice";
 import categoryReducer from "./slices/categoryAndFilterSlice";
+import productDetailsReducer from "./slices/productDetailsSlice";
+import registerReducer from "./slices/authSlice";
+import wishListReducer from "./slices/wishListSlice"
 
 const rootReducer = combineReducers({
     home: homeReducer,
     category: categoryReducer,
+    productDetails: productDetailsReducer,
+    authData: registerReducer,
+    wishList: wishListReducer
 });
 
 const persistedReducer = persistReducer(

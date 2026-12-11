@@ -4,8 +4,9 @@ import ButtonGroup from 'react-bootstrap/ButtonGroup';
 import ButtonToolbar from 'react-bootstrap/ButtonToolbar';
 import { FiFilter } from "react-icons/fi";
 import { useForm } from "react-hook-form"
-import CardDetails from "@/components/Home/ProductCard/CardDetails";
+import CardDetails from "@/components/Shared/CardDetails/CardDetails";
 import { useMemo } from "react";
+import { useNavigate } from "react-router-dom";
 
 function getProductPrice(product) {
     const price = Number(String(product.salePrice ?? product.originalPrice ?? "").replace(/[^\d.]/g, ""));
@@ -16,15 +17,38 @@ function isBestSeller(product) {
     return String(product.bedge ?? "").trim().toLowerCase() === "best seller";
 }
 
+
+/** 
+ * هنا ربط الفلتر والكاتيجور من خلال prop => products = [],
+ * القادم من الملف الرئيسي اللي بيجمع الفلتر والكاتيجوري مع بعض 
+ * لما المستخدم يغير الفلاتر في CategoryFilters
+ *  الـ Parent بيحدّث قائمة المنتجات 
+ * (مثلاً من Redux slice أو بحسابها في الـ Parent) ويبعت المنتجات المفلترة بالفعل كـ 
+ * products جديدة لـ CategoriesPage.
+*/
 export default function CategoriesPage({ products = [], onOpenFilters, filtersOpen }) {
+    // handle routin click to product details page 
+    const navigate = useNavigate();
+    const handleProductClick = () => {
+        // ولكن في حين اكمال البيانات نستبدلها ب productIdضع
+        navigate("/product/1")
+    }
     const { register, handleSubmit, watch } = useForm({
         defaultValues: { sortBy: "featured" },
     });
     const onSubmit = (data) => console.log(data)
     const sortBy = watch("sortBy");
+    /*
+    وضعنا قائمة المنتجات القادمة من props 
+     في مصفوفة ليساعدنا على الترتيب 
+    */
     const sortedProducts = useMemo(() => {
         const sorted = [...products];
-
+        //هنا مرتبط بترتيب الاسعار في الرينج مع اسعار المنتجات  وعشان نربط قيم الاسعار في الاند بوينت بالعناصر في الفلتر
+        /*
+         asc اختصار Ascending = تصاعدي (من الأقل للأعلى: Low to High).
+        desc اختصار Descending = تنازلي (من الأعلى للأقل: High to Low). 
+         */
         if (sortBy === "price-asc" || sortBy === "price-desc") {
             const direction = sortBy === "price-asc" ? 1 : -1;
             sorted.sort((left, right) => {
@@ -65,6 +89,7 @@ export default function CategoriesPage({ products = [], onOpenFilters, filtersOp
                     </div>
                     <form className={styles.sortForm} onSubmit={handleSubmit(onSubmit)}>
                         <select aria-label="Sort products" {...register("sortBy")}>
+                            {/* ربطنا القيم الموجودة في الدالة وفي الشرط بالعناصر  */}
                             <option value="featured">Featured</option>
                             <option value="price-asc">Price: Low to High</option>
                             <option value="price-desc">Price: High to Low</option>
@@ -72,7 +97,7 @@ export default function CategoriesPage({ products = [], onOpenFilters, filtersOp
                         </select>
                     </form>
                 </div>
-                {/* middle elements */}
+                {/* middle elements  ربطنا الاند بوينت من الملفات الخاصة ب slice*/}
                 <div className={styles.productsContainer}>
                     {products.length === 0 ? (
                         <div className={styles.productMessage}>
@@ -81,6 +106,8 @@ export default function CategoriesPage({ products = [], onOpenFilters, filtersOp
                     ) : (
                         sortedProducts.map((product) => (
                             <CardDetails
+                                onClick={handleProductClick}
+                                productId={product.id}
                                 key={product.id}
                                 updateBedge={product.bedge}
                                 imgCard={product.imgProductList}

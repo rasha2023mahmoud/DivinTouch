@@ -10,8 +10,12 @@ export const fetchCategoryData = createAsyncThunk(
     {
         // لضمان عدم تكرار الطلب في الريدوكس عند التنقل بين الصفحات 
         condition: (_, { getState }) => {
-            const { categoryState } = getState().category;
-            return categoryState !== "loading" && categoryState !== "succeeded";
+            const category = getState().category;
+            const alreadyLoaded =
+                category?.categoryState === "succeeded" &&
+                Array.isArray(category.products) &&
+                category.products.length > 0;
+            return category?.categoryState !== "loading" && !alreadyLoaded;
         },
     },
 );
@@ -38,7 +42,6 @@ const categorySlice = createSlice({
     name: 'category',
     initialState,
     // لضمان عدم تكرار الطلب في الريدوكس عند التنقل بين الصفحات 
-
     reducers: {
         resetCategoryState: (state) => {
             state.categoryState = 'idle';

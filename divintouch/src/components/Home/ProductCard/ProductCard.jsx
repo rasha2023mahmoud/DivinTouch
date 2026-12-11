@@ -2,7 +2,7 @@ import styles from "./productCard.module.css";
 import { Navigation } from "swiper/modules";
 const { ArrivalsSection } = styles;
 // components 
-import CardDetails from "./CardDetails";
+import CardDetails from "@/components/Shared/CardDetails/CardDetails";
 // Import Swiper React components
 import { Swiper, SwiperSlide } from 'swiper/react';
 
@@ -31,7 +31,7 @@ export default function ProductCard() {
                 }}
             >
                 {categories.map((item) => (
-                    <SwiperSlide key={item.id}><CardDetails imgCard={item.img}
+                    <SwiperSlide key={item.id}><CardDetails productId={item.id} imgCard={item.img}
                         productName={item.title}
                         itemDescription={item.description}
                         salePrice={item.salePrice}

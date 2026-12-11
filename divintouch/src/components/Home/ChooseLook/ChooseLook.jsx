@@ -1,4 +1,3 @@
-// import lookStyle from "@/assets/images/chooseLook-1.jpg"
 import styles from "./chooseLook.module.css";
 const { chooseLookContainer, chooseLookCards } = styles;
 import { Col, Row } from "react-bootstrap";
@@ -20,7 +19,8 @@ export default function ChooseLook() {
                             lookImg={item.img}
                             lookTitle={item.title}
                             lookDescription={item.descriptionProduct}
-                            btnText="Body Care"
+                            btnText={item.catBtn}
+                            categoryPrefix={item.cat_prefix}
                         />
                     </Col>
                 ))}

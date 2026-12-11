@@ -1,6 +1,6 @@
 'use client';
 
-import { Fragment, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import './CurvedLoop.css';
 
 const VIEW_WIDTH = 1440;
@@ -89,7 +89,7 @@ const CurvedLoop = ({
     separatorColor,
     scrollBoost = 0
 }) => {
-    const body = useMemo(() => marqueeText.replace(/\s+$/, ''), [marqueeText]);
+    const body = marqueeText.replace(/\s+$/, '');
     const mark = String(separator ?? '').trim();
     const text = mark ? `${body}\u00A0${mark}\u00A0` : `${body}\u00A0`;
     const pathId = `curve-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;

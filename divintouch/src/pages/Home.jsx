@@ -41,7 +41,6 @@ function LazySection({ children, fallback, minHeight = 100 }) {
 export default function Home() {
     const dispatch = useDispatch();
     const home = useSelector((state) => state.home);
-    const { status } = home;
     const requestStarted = useRef(false);
 
     const hasHomeData = [
@@ -55,13 +54,13 @@ export default function Home() {
     ].some((items) => Array.isArray(items) && items.length > 0);
 
     useEffect(() => {
-        if (!requestStarted.current && (status !== "succeeded" || !hasHomeData)) {
+        if (!requestStarted.current) {
             requestStarted.current = true;
-            dispatch(getHomeContent())
+            dispatch(getHomeContent());
         }
-    }, [status, hasHomeData, dispatch]);
+    }, [dispatch]);
 
-    if (status === "loading" || status === "failed" || !hasHomeData) {
+    if (!hasHomeData) {
         return (
             <div style={{
                 minHeight: "100vh",

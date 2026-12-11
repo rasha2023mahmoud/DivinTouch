@@ -2,6 +2,8 @@
   "home": {
     "heroBanner": [
       {
+        "bannerTitle": "Unveil Your Natural, Radiant Glow",
+        "bannerdiscription": "Elevate your skincare routine with DivineTouch. Experience the perfect blend of nature and science for flawless, glowing skin",
         "heroImg": "https://res.cloudinary.com/rxnpsfbv/image/upload/f_auto,q_auto/hero-girl-img",
         "firstImg": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795202418/first-img.png",
         "secondImg": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795202596/second-img.png"
@@ -63,44 +65,30 @@
         "originalPrice": "140$"
       }
     ],
-    "productDetails": [
-      {
-        "id": 1,
-        "cat-prefix": "skinCare",
-        "hero-img-details": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795203326/product-detail-7.png",
-        "relatedImg1": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795203392/product-detail-11.png",
-        "relatedImg2": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795203440/product-detail-12.png",
-        "relatedImg3": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795203487/product-details-1.png",
-        "relatedImg4": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795203539/product-details-6.png",
-        "sku": " 364215375135191",
-        "price": "$20.00",
-        "product-detail": "Blissful Botanical Cleanser description. I'm a great place to add more details about your product such as sizing, material, care instructions and cleaning instructions.",
-        "productInfo": "Our botanical cleanser gently removes impurities while leaving the skin feeling fresh and hydrated.",
-        "policy": "We accept returns within 30 days of delivery. Products must be unused and in their original packaging.",
-        "shippingInfo": "Oders are processed within 1–2 business days. Delivery times vary depending on your location."
-      }
-    ],
     "chooseYourLook": [
       {
         "id": 1,
         "title": "Perfectly Curated Skincare Routines",
         "descriptionProduct": "Discover luxurious skincare sets crafted to cleanse, hydrate, and rejuvenate, perfect for gifting a complete skincare regimen",
-        "cat_prefix": "SkinCareSits",
-        "img": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795203585/chooseLook-1.jpg"
+        "cat_prefix": "skinCare",
+        "img": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1796752986/look-set-1.jpg",
+        "catBtn": "Skin Care sets"
       },
       {
         "id": 2,
         "title": "Glamorous Looks in One Package",
         "descriptionProduct": "Explore makeup sets featuring everything needed for stunning looks, from vibrant eyeshadow palettes to comprehensive face kits.",
-        "cat_prefix": "MakeUpSits",
-        "img": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795203622/chooseLook-2.jpg"
+        "cat_prefix": "makeUp",
+        "img": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1796242688/product-img-10.png",
+        "catBtn": "Makeup sets"
       },
       {
         "id": 3,
         "title": "Beauty on the Go",
         "descriptionProduct": "Embrace convenience with travel-sized sets, containing mini essentials for maintaining radiance wherever you wander.",
-        "cat_prefix": "BodyCareSits",
-        "img": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795203622/chooseLook-2.jpg"
+        "cat_prefix": "bodyCare",
+        "img": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795203622/chooseLook-2.jpg",
+        "catBtn": "Bodycare sets"
       }
     ],
     "discoverOurCraft": [
@@ -192,6 +180,241 @@
       }
     ]
   },
+  "productList": [
+    {
+      "id": "1",
+      "imgProductList": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795202935/skinCare-1.png",
+      "imgProdTitle": "Daily Moisture Lotion",
+      "salePrice": "$42.00",
+      "originalPrice": "$49.00",
+      "productQuantity": "(24)",
+      "bedge": "Best Seller",
+      "value": "body-care",
+      "productType": "moisturizers",
+      "skinTypes": [
+        "dry"
+      ]
+    },
+    {
+      "id": "2",
+      "imgProductList": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795203045/skinCare-3.png",
+      "imgProdTitle": "Overnight Renewal Mask",
+      "originalPrice": "$36.00",
+      "productQuantity": "(18)",
+      "value": "skin-care",
+      "productType": "masks",
+      "skinTypes": [
+        "all-skin-types"
+      ]
+    },
+    {
+      "id": "3",
+      "imgProductList": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795199366/bodyCare-1.png",
+      "imgProdTitle": "Blissful Botanical Cleanser",
+      "originalPrice": "$36.00",
+      "productQuantity": "(18)",
+      "bedge": "New",
+      "value": "body-care",
+      "productType": "cleansers",
+      "skinTypes": [
+        "dry",
+        "sensitive-skin"
+      ]
+    },
+    {
+      "id": "4",
+      "imgProductList": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795199366/bodyCare-1.png",
+      "imgProdTitle": "Eco-Friendly Body Scrub",
+      "originalPrice": "$56.00",
+      "productQuantity": "(16)",
+      "value": "body-care",
+      "productType": "scrubs",
+      "skinTypes": [
+        "dry"
+      ]
+    },
+    {
+      "id": "5",
+      "imgProductList": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1796242688/product-img-10.png",
+      "imgProdTitle": "Keratin Smooth Argan Oil Shampoo",
+      "originalPrice": "$70.00",
+      "productQuantity": "(16)",
+      "value": "hair-care",
+      "productType": "shampoos",
+      "skinTypes": [
+        "combination",
+        "dry"
+      ]
+    },
+    {
+      "id": "6",
+      "imgProductList": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795203280/make-up.png",
+      "imgProdTitle": "Seruim Foundation For Oily skin",
+      "originalPrice": "$48.00",
+      "productQuantity": "(16)",
+      "bedge": "Sale",
+      "value": "make-up",
+      "productType": "foundations",
+      "skinTypes": [
+        "oily"
+      ]
+    },
+    {
+      "id": "7",
+      "imgProductList": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795203585/chooseLook-1.jpg",
+      "imgProdTitle": "Hydrating Face Serum",
+      "originalPrice": "$32.00",
+      "productQuantity": "(16)",
+      "bedge": "Sale",
+      "value": "skin-care",
+      "productType": "serums",
+      "skinTypes": [
+        "all-skin-types"
+      ]
+    },
+    {
+      "id": "8",
+      "imgProductList": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795986113/product-img-1.png",
+      "imgProdTitle": "Overnight Renewal Mask",
+      "salePrice": "$39.00",
+      "originalPrice": "$49.00",
+      "productQuantity": "(12)",
+      "value": "skin-care",
+      "productType": "masks",
+      "skinTypes": [
+        "sensitive-skin"
+      ]
+    },
+    {
+      "id": "9",
+      "imgProductList": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795986354/product-img-12.png",
+      "imgProdTitle": "Nourishing Face Cream",
+      "salePrice": "$40.00",
+      "originalPrice": "$50.00",
+      "productQuantity": "(8)",
+      "value": "skin-care",
+      "productType": "moisturizers",
+      "skinTypes": [
+        "dry",
+        "combination"
+      ]
+    }
+  ],
+  "filterOptions": {
+    "categories": [
+      {
+        "label": "Skin Care",
+        "value": "skin-care"
+      },
+      {
+        "label": "Make Up",
+        "value": "make-up"
+      },
+      {
+        "label": "Hair Care",
+        "value": "hair-care"
+      },
+      {
+        "label": "Body Care",
+        "value": "body-care"
+      },
+      {
+        "label": "Wellness",
+        "value": "wellness"
+      }
+    ],
+    "skinTypes": [
+      {
+        "label": "Dry",
+        "value": "dry"
+      },
+      {
+        "label": "Oily",
+        "value": "oily"
+      },
+      {
+        "label": "Combination",
+        "value": "combination"
+      },
+      {
+        "label": "All Skin Types",
+        "value": "all-skin-types"
+      },
+      {
+        "label": "Sensitive Skin",
+        "value": "sensitive-skin"
+      }
+    ],
+    "priceRanges": [
+      {
+        "label": "Under 200",
+        "min": 0,
+        "max": 199
+      },
+      {
+        "label": "200 - 300",
+        "min": 200,
+        "max": 300
+      },
+      {
+        "label": "Above 300",
+        "min": 301,
+        "max": 500
+      }
+    ],
+    "productsTypes": [
+      {
+        "label": "Serums",
+        "value": "serums"
+      },
+      {
+        "label": "Moisturizers",
+        "value": "moisturizers"
+      },
+      {
+        "label": "Cleansers",
+        "value": "cleansers"
+      },
+      {
+        "label": "Masks",
+        "value": "masks"
+      },
+      {
+        "label": "Oils",
+        "value": "oils"
+      },
+      {
+        "label": "Scrubs",
+        "value": "scrubs"
+      },
+      {
+        "label": "Shampoos",
+        "value": "shampoos"
+      },
+      {
+        "label": "Foundations",
+        "value": "foundations"
+      }
+    ]
+  },
+  "productDetails": [
+    {
+      "id": "1",
+      "cat-prefix": "skinCare",
+      "productName": "Blissful Botanical Cleanser",
+      "heroImgDetails": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795203326/product-detail-7.png",
+      "relatedImg1": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795203392/product-detail-11.png",
+      "relatedImg2": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795203440/product-detail-12.png",
+      "relatedImg3": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795203487/product-details-1.png",
+      "relatedImg4": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795203539/product-details-6.png",
+      "sku": " 364215375135191",
+      "price": "$20.00",
+      "productDetail": "Blissful Botanical Cleanser description. I'm a great place to add more details about your product such as sizing, material, care instructions and cleaning instructions.",
+      "productInfo": "Our botanical cleanser gently removes impurities while leaving the skin feeling fresh and hydrated.",
+      "policy": "We accept returns within 30 days of delivery. Products must be unused and in their original packaging.",
+      "shippingInfo": "Oders are processed within 1–2 business days. Delivery times vary depending on your location."
+    }
+  ],
   "about": [
     {
       "id": 1,
@@ -224,8 +447,68 @@
       "missionImg": "https://res.cloudinary.com/rxnpsfbv/image/upload/v1795204862/vision-img.png"
     }
   ],
-  "wishList": [],
+  "wishList": [
+    {
+      "userId": "1",
+      "productId": "7",
+      "id": 2
+    },
+    {
+      "userId": "1",
+      "productId": "2",
+      "id": 3
+    },
+    {
+      "userId": "1",
+      "productId": "9",
+      "id": 4
+    },
+    {
+      "userId": "1",
+      "productId": 4,
+      "id": 5
+    },
+    {
+      "userId": "1",
+      "productId": 1,
+      "id": 6
+    }
+  ],
   "orders": [],
-  "users": [],
-  "login": []
+  "register": [
+    {
+      "firstName": "‪Rasha",
+      "lastName": "Mahmoud‬‏",
+      "phone": "+201090178749",
+      "email": "webstore2026@gmail.com",
+      "password": "$2b$12$RtjGtYP.2rx3KpOEZxESeefUsMxlv.S8FHiwizpP6Z2tcNS.pTKLW",
+      "id": 1
+    }
+  ],
+  "login": [
+    {
+      "id": "267baa3a-7b50-4ff3-80da-5ea65b3f9c59",
+      "userId": 1,
+      "firstName": "‪Rasha",
+      "lastName": "Mahmoud‬‏",
+      "email": "webstore2026@gmail.com",
+      "loggedInAt": "2026-12-10T20:08:51.453Z"
+    },
+    {
+      "id": "8cfc07e9-21f9-4082-a293-94346c649528",
+      "userId": 1,
+      "firstName": "‪Rasha",
+      "lastName": "Mahmoud‬‏",
+      "email": "webstore2026@gmail.com",
+      "loggedInAt": "2026-12-10T20:26:58.683Z"
+    },
+    {
+      "id": "addd14ec-a623-4653-a8cf-574a2c8a4712",
+      "userId": 1,
+      "firstName": "‪Rasha",
+      "lastName": "Mahmoud‬‏",
+      "email": "webstore2026@gmail.com",
+      "loggedInAt": "2026-12-11T16:44:09.300Z"
+    }
+  ]
 }
