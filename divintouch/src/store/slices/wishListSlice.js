@@ -6,6 +6,7 @@ import { logOut } from "./authSlice";
 const initialState = {
     itemsId: [],
     products: [],
+    ownerId: null,
     error: null,
     loading: "idle",
 };
@@ -21,6 +22,8 @@ const wishListSlice = createSlice({
             })
             .addCase(likeActToggle.fulfilled, (state, action) => {
                 const { operation, id } = action.payload;
+                state.loading = "idle";
+                state.ownerId = null;
                 if (
                     operation === "add" &&
                     !state.itemsId.some((itemId) => String(itemId) === String(id))
@@ -49,6 +52,7 @@ const wishListSlice = createSlice({
                 state.loading = "succeeded";
                 state.itemsId = action.payload.ids;
                 state.products = action.payload.products;
+                state.ownerId = String(action.payload.ownerId);
                 state.error = null;
             })
             .addCase(wishListApi.rejected, (state, action) => {

@@ -8,14 +8,15 @@ export const fetchCategoryData = createAsyncThunk(
     "category/fetchCategoryData",
     loadCategoryData,
     {
-        // لضمان عدم تكرار الطلب في الريدوكس عند التنقل بين الصفحات 
-        condition: (_, { getState }) => {
+        // Fetch once per category, while allowing navigation between category routes.
+        condition: (categoryName, { getState }) => {
             const category = getState().category;
-            const alreadyLoaded =
+            const alreadyLoadedForPrefix =
                 category?.categoryState === "succeeded" &&
                 Array.isArray(category.products) &&
-                category.products.length > 0;
-            return category?.categoryState !== "loading" && !alreadyLoaded;
+                category.products.length > 0 &&
+                category.loadedPrefix === (categoryName ?? null);
+            return category?.categoryState !== "loading" && !alreadyLoadedForPrefix;
         },
     },
 );
@@ -30,6 +31,7 @@ const initialState = {
     products: [],
     categoryState: 'idle',
     categoryError: null,
+    loadedPrefix: null,
 
     filterOptions: [],
     filterStatus: 'idle',
@@ -48,6 +50,7 @@ const categorySlice = createSlice({
             state.categoryError = null;
             state.categoryData = [];
             state.products = [];
+            state.loadedPrefix = null;
         }
     },
     // category status
@@ -60,6 +63,7 @@ const categorySlice = createSlice({
             state.categoryState = 'succeeded';
             state.categoryData = action.payload.categoryData ?? [];
             state.products = action.payload.categoryData ?? [];
+            state.loadedPrefix = action.meta.arg ?? null;
             state.categoryError = null
         });
         builder.addCase(fetchCategoryData.rejected, (state, action) => {

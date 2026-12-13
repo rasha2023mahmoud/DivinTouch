@@ -9,7 +9,7 @@ import styles from "./wishList.module.css";
 export default function WishList() {
     const dispatch = useDispatch();
     const navigate = useNavigate();
-    const { products, loading, error } = useSelector((state) => state.wishList);
+    const { products, error } = useSelector((state) => state.wishList);
 
     useEffect(() => {
         dispatch(wishListApi());
@@ -23,16 +23,14 @@ export default function WishList() {
         <main className={styles.wishListPage}>
             <Heading HeaderText="WishList" />
             <div className={styles.cardsWishContainer}>
-                {loading === "pending" ? (
-                    <p className={styles.productMessage} role="status">
-                        Loading wishlist...
-                    </p>
-                ) : error ? (
+                {error ? (
                     <p className={styles.productMessage} role="alert">
                         {error}
                     </p>
                 ) : products.length === 0 ? (
-                    <p className={styles.productMessage}>
+                    <p
+                        style={{ color: "var( --theme_dark_color)", fontWeight: "600" }}
+                        className={styles.productMessage}>
                         No Product Found
                     </p>
                 ) : (

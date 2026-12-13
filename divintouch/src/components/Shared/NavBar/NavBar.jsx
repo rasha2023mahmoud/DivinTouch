@@ -73,7 +73,7 @@ export default function NavBar() {
                                 <span><FaLongArrowAltRight /></span>
                             </NavDropdown.Item>
                             <NavDropdown.Divider />
-                            <NavDropdown.Item as={NavLink} to="/shop-categories/SkinCare" className={linkStyle}>
+                            <NavDropdown.Item as={NavLink} to="/shop-categories" className={linkStyle}>
                                 Shop All
                                 <span><FaLongArrowAltRight /></span>
                             </NavDropdown.Item>

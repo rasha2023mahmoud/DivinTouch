@@ -19,20 +19,22 @@ const wishListApi = createAsyncThunk("wishlist/wishListApi",
             const ids = [...new Set(userWishList.data.map((item) => item.productId))];
 
             if (ids.length === 0) {
-                return { ids: [], products: [] };
+                return { ids: [], products: [], ownerId: userId };
             }
 
-            const productIds = ids
-                .map((id) => `id=${encodeURIComponent(String(id))}`)
-                .join("&");
-            const response = await axios.get(
-                `${BASE_URL}productList?${productIds}`,
-                { signal }
+            const response = await axios.get(`${BASE_URL}productList`, { signal });
+            const allProducts = Array.isArray(response.data)
+                ? response.data
+                : response.data?.productList ?? [];
+            const wishlistIds = new Set(ids.map((id) => String(id)));
+            const products = allProducts.filter((product) =>
+                wishlistIds.has(String(product.id))
             );
 
             return {
                 ids,
-                products: response.data,
+                products,
+                ownerId: userId,
             };
         } catch (error) {
             if (axios.isAxiosError(error)) {
@@ -42,6 +44,23 @@ const wishListApi = createAsyncThunk("wishlist/wishListApi",
             return rejectWithValue(
                 error instanceof Error ? error.message : "An unexpected error"
             );
+        }
+    },
+    {
+        condition: (_, { getState }) => {
+            const state = getState();
+            const userId = state.authData.register?.id;
+
+            if (userId === undefined || userId === null) {
+                return false;
+            }
+
+            if (state.wishList.loading === "pending") {
+                return false;
+            }
+
+            return state.wishList.loading !== "succeeded"
+                || state.wishList.ownerId !== String(userId);
         }
     }
 );

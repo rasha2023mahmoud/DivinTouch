@@ -33,6 +33,27 @@
     text-align: center;
 }
 
+.skeletonHeading {
+    display: flex;
+    justify-content: center;
+    margin-bottom: clamp(1.5rem, 3vw, 3rem);
+}
+
+.skeletonCard {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    max-width: 260px;
+    min-height: 0;
+    flex-direction: column;
+    gap: 0.65rem;
+    justify-self: center;
+}
+
+.skeletonImage {
+    aspect-ratio: 1 / 1;
+}
+
 @media (max-width: 1199px) {
     .cardsWishContainer {
         grid-template-columns: repeat(3, minmax(0, 1fr));

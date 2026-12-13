@@ -16,6 +16,7 @@ import ProductDetaislsSkeleton from "@/components/Skeleton/ProductDetaislsSkelet
 import RegisterFormSkeleton from "@/components/Skeleton/RegisterFormSkeleton";
 import loadingAnimation from "@/assets/lottieHandler/loading.json";
 import LoginFormSkeleton from "@/components/Skeleton/LoginFormSkeleton";
+import WishListSkeleton from "@/components/Skeleton/WishListSkeleton";
 
 function LottieHandler() {
     return (
@@ -111,6 +112,10 @@ const router = createBrowserRouter([
                 )
             },
             {
+                path: "shop-categories",
+                element: <ShopCategories />
+            },
+            {
                 path: "shop-categories/:prefix",
                 element: <ShopCategories />
                 ,
@@ -138,7 +143,7 @@ const router = createBrowserRouter([
             {
                 path: "wishList",
                 element: (
-                    <Suspense >
+                    <Suspense fallback={<WishListSkeleton />}>
                         <WishListPage />
                     </Suspense>
                 )

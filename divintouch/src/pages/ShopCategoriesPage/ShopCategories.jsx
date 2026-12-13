@@ -72,9 +72,7 @@ export default function ShopCategories() {
     في ملف الكاتيجوري والفلتر مرة اخرى 
     */
     useEffect(() => {
-        if (categoryName) {
-            dispatch(fetchCategoryData(categoryName));
-        }
+        dispatch(fetchCategoryData(categoryName));
     }, [categoryName, dispatch]);
 
     useEffect(() => {
@@ -110,11 +108,11 @@ export default function ShopCategories() {
                 return false;
             }
 
-            return matchesSelectedOptions(
+            return (!categoryName || matchesSelectedOptions(
                 product,
                 ["category", "categoryName", "categories", "value"],
                 [categoryName],
-            ) && matchesSelectedOptions(
+            )) && matchesSelectedOptions(
                 product,
                 ["category", "categoryName", "categories", "value"],
                 filters.categories,
