@@ -1,7 +1,9 @@
 import { BASE_URL } from "@/api/baseUrl";
-
 const apiBaseUrl = BASE_URL.replace(/\/+$/, "");
 // categoryPage endPoint 
+// async => الدالة بتتعامل مع عملية غير متزامنة.
+// fetch => - fetch: بتبعت Request للـ API.
+// await => بتستنى وصول الاستجابة قبل ما تكمل.
 export async function fetchCategoryData() {
     const response = await fetch(`${apiBaseUrl}/productList`);
     if (!response.ok) {
@@ -10,36 +12,41 @@ export async function fetchCategoryData() {
         )
     }
 
-    const data = await response.json();
-    const categoryData = Array.isArray(data)
+    const data = await response.json(); //هنا بنحول الريسبونس الى جافا سكريبت داتا عشان نتعامل معاها
+    const categoryData = Array.isArray(data) //categoryData لو مش موجودة استخدم  productList استخدمها، وإلا جرّب data Array هنا بنقول لو 
         ? data
-        : data?.productList ?? data?.categoryData;
+        : data?.productList ?? data?.categoryData;  //null أو undefined العلامة ?? معناها: استخدم القيمة التالية لو القيمة السابقة 
 
     if (!Array.isArray(categoryData)) {
         throw new Error("Invalid product list response");
     }
 
-    return { categoryData };
+    return { categoryData };   /**
+    {} رجوع البيانات  داخل 
+    بصورة اوبجيكت
+    */
 };
 
 // filtersFile endPoint
 export async function fetchFilterOptions() {
     try {
-        const response = await fetch(`${apiBaseUrl}/filterOptions`);
+        const response = await fetch(`${apiBaseUrl}/filterOptions`); //بنطلب اختيارات الفلتر من الاند بوينت
         if (!response.ok) {
             throw new Error(
                 `Failed to load filter options (${response.status} ${response.statusText})`
             );
         }
 
-        const data = await response.json();
-        const source = data?.filterOptions ?? data ?? {};
-        const normalizeOptions = (options) =>
+        const data = await response.json();  //هنا بنحول الريسبونس الى جافا سكريبت داتا عشان نتعامل معاها
+        const source = data?.filterOptions ?? data ?? {};  //null أو undefined العلامة ?? معناها: استخدم القيمة التالية لو القيمة السابقة 
+        const normalizeOptions = (options) =>   //إذن normalizeOptions بتحول النصوص إلى Objects. لان هنا اختيارات الفتر عبارة عن حقل وقيمة label and value
             (Array.isArray(options) ? options : []).map((option) =>
+                //العنصر نص ام لا 
                 typeof option === "string"
-                    ? { label: option, value: option }
+                    ?{ label: option, value: option }
                     : { label: option.label ?? option.value ?? "", value: option.value ?? option.label ?? "" }
             );
+        // بنتأكد إن priceRanges عبارة عن Array.
 
         const priceRanges = Array.isArray(source.priceRanges) ? source.priceRanges : [];
         const minimumPrice = priceRanges.length
