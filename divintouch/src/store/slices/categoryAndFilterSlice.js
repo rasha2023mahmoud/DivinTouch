@@ -1,6 +1,6 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import {
-    fetchCategoryData as loadCategoryData,
+    fetchCategoryData as loadCategoryData,   //تغيير الاسم هنا مجرد تنظيم، مش شرط تقني.
     fetchFilterOptions as loadFilterOptions,
 } from "@/Service/categoryAndFiltersPage";
 
@@ -27,15 +27,25 @@ export const fetchFilterOptions = createAsyncThunk(
 );
 
 const initialState = {
-    categoryData: [],
-    products: [],
+    categoryData: [],  //لتصنيف  للمنتجات على حسب طبيعة كل كاتيجوري 
+    products: [], // جمع كل المنتجات اللي في كل الكاتيجوري مع بعض 
     categoryState: 'idle',
     categoryError: null,
     loadedPrefix: null,
 
-    filterOptions: [],
-    filterStatus: 'idle',
-    filterError: null
+    // filterOptions: [],
+    // filterStatus: 'idle',
+    // filterError: null
+    filterOptions: {
+        Categories: [],
+        SkinTypes: [],
+        ProductTypes: [],
+        Price: [],
+    },
+
+    filterStatus: "idle",
+    filterError: null,
+
 };
 
 
@@ -45,7 +55,7 @@ const categorySlice = createSlice({
     initialState,
     // لضمان عدم تكرار الطلب في الريدوكس عند التنقل بين الصفحات 
     reducers: {
-        resetCategoryState: (state) => {
+        resetCategoryState: (state) => { //لتفريغ حالة الطلب في ريدوكس عند التنقل بين الصفحات، بحيث لو رجعنا للصفحة تاني نقدر نعمل طلب جديد.
             state.categoryState = 'idle';
             state.categoryError = null;
             state.categoryData = [];
@@ -61,7 +71,7 @@ const categorySlice = createSlice({
         });
         builder.addCase(fetchCategoryData.fulfilled, (state, action) => {
             state.categoryState = 'succeeded';
-            state.categoryData = action.payload.categoryData ?? [];
+            state.categoryData = action.payload.categoryData ?? []; //لأن Service بترجع:state.categoryData = action.payload.categoryData; لان الاند بونيت بترجع: return { categoryData };
             state.products = action.payload.categoryData ?? [];
             state.loadedPrefix = action.meta.arg ?? null;
             state.categoryError = null

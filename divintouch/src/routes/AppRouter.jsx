@@ -17,6 +17,8 @@ import RegisterFormSkeleton from "@/components/Skeleton/RegisterFormSkeleton";
 import loadingAnimation from "@/assets/lottieHandler/loading.json";
 import LoginFormSkeleton from "@/components/Skeleton/LoginFormSkeleton";
 import WishListSkeleton from "@/components/Skeleton/WishListSkeleton";
+// protectedRouter
+import ProtectedRouter from "@/components/ProtectedRouter";
 
 function LottieHandler() {
     return (
@@ -143,9 +145,11 @@ const router = createBrowserRouter([
             {
                 path: "wishList",
                 element: (
-                    <Suspense fallback={<WishListSkeleton />}>
-                        <WishListPage />
-                    </Suspense>
+                    <ProtectedRouter>
+                        <Suspense fallback={<WishListSkeleton />}>
+                            <WishListPage />
+                        </Suspense>
+                    </ProtectedRouter>
                 )
             }
 

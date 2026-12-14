@@ -19,7 +19,7 @@ const initialFilters = {
     price: [0, 500],
 };
 
-function normalizeValue(value) {
+function normalizeValue(value) { //وظيفتها توحيد شكل النصوص قبل المقارنة.
     return String(value ?? "")
         .trim()
         .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
@@ -44,7 +44,7 @@ function matchesSelectedOptions(product, fields, selectedOptions) {
         (option) => normalizeValue(option) === value,
     ));
 }
-
+// بتحاول تجيب السعر من price، ولو مش موجود تستخدم salePrice، وبعده originalPrice.
 function getProductPrice(product) {
     const rawPrice = product.price ?? product.salePrice ?? product.originalPrice;
     const parsedPrice = Number(String(rawPrice ?? "").replace(/[^0-9.]/g, ""));
@@ -53,13 +53,13 @@ function getProductPrice(product) {
 
 export default function ShopCategories() {
     const [showFilters, setShowFilters] = useState(false);
-    const { prefix: categoryName } = useParams();
-    const [filters, setFilters] = useState(initialFilters);
+    const { prefix: categoryName } = useParams(); // بنجيب اسم الكاتيجوري من الرابط عشان نعمل طلب للمنتجات الخاصة بيها
+    const [filters, setFilters] = useState(initialFilters); //تهيئة سعر افتراضي في حين عدم وجود السعر الحقيقي
     const priceRangeInitialized = useRef(false);
     const dispatch = useDispatch();
-    const {
+    const { //ثانيًا: استقبال البيانات من Redux
         categoryState = "idle",
-        products =[],
+        products = [],
         categoryError = null,
         filterOptions = {},
         filterStatus = "idle",
@@ -72,20 +72,21 @@ export default function ShopCategories() {
     في ملف الكاتيجوري والفلتر مرة اخرى 
     */
     useEffect(() => {
-        dispatch(fetchCategoryData(categoryName));
+        dispatch(fetchCategoryData(categoryName)); // ثالثًا: جلب المنتجات - وجود condition في الـ thunk عندك هو اللي بيحدد هل الطلب الجديد مسموح يتنفذ أم لا.
     }, [categoryName, dispatch]);
 
-    useEffect(() => {
+    useEffect(() => { //رابعًا: جلب خيارات الفلتر
         if (filterStatus === "idle") {
             dispatch(fetchFilterOptions());
         }
     }, [filterStatus, dispatch]);
 
-    useEffect(() => {
+    useEffect(() => { //تهيئة بيانات الفلتر 
+        // بعد نجاح تحميل خيارات الفلتر:
         if (filterStatus !== "succeeded" || priceRangeInitialized.current) {
             return;
         }
-
+        // هنا بنحدد نطاق السعر الافتراضي للفلتر بناءً على البيانات المستلمة من الاند بوينت، بحيث لو فيه بيانات موجودة نستخدمها، ولو مش موجودة نستخدم النطاق الافتراضي.
         const priceRange = Array.isArray(filterOptions.Price) && filterOptions.Price.length === 2
             ? filterOptions.Price
             : initialFilters.price;
@@ -103,7 +104,7 @@ export default function ShopCategories() {
         return productList.filter((product) => {
             const price = getProductPrice(product);
             const [minimumPrice, maximumPrice] = filters.price;
-
+            //تنفيذ شروط الفلترة
             if (price === null || price < minimumPrice || price > maximumPrice) {
                 return false;
             }

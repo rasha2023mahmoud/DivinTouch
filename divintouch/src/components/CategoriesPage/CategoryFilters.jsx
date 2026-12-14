@@ -22,6 +22,8 @@ function getPriceRange(filterOptions) {
  الدالة الثانية عبارة عن ارجاع بنود الاند بوينت سواء كانا categories, skinTypes, productTypes, priceRange
  وفي حالة كانت لا توجد بيانات ترجع مصفوفة فارغة 
 */
+
+// دي بتجهز الشكل الأولي للفلاتر اللي React Hook Form هيستخدمها.
 function getInitialFilters(filters, priceRange) {
     return {
         categories: [...(filters?.categories ?? [])],
@@ -55,8 +57,8 @@ export default function CategoryFilters({
     filterError,
 }) {
     const priceRange = useMemo(() => getPriceRange(filterOptions), [filterOptions]);
-    const checkboxSections = useMemo(() => [
-        {
+    const checkboxSections = useMemo(() => [  //تهيئة تمرير البيانات للحقول في الفلتر وتحديد شكلها 
+        { //هنا بدل ما تكتبي JSX منفصل لكل مجموعة Checkboxes، جمعتي بيانات المجموعات في Array واحدة.
             name: "categories",
             title: "Categories",
             options: Array.isArray(filterOptions?.Categories) ? filterOptions.Categories : [],

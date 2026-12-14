@@ -50,7 +50,7 @@ export default function CategoriesPage({ products = [], onOpenFilters, filtersOp
         desc اختصار Descending = تنازلي (من الأعلى للأقل: High to Low). 
          */
         if (sortBy === "price-asc" || sortBy === "price-desc") {
-            const direction = sortBy === "price-asc" ? 1 : -1;
+            const direction = sortBy === "price-asc" ? 1 : -1; // chosse left price or right price
             sorted.sort((left, right) => {
                 const leftPrice = getProductPrice(left);
                 const rightPrice = getProductPrice(right);
@@ -59,7 +59,7 @@ export default function CategoriesPage({ products = [], onOpenFilters, filtersOp
                 if (rightPrice === null) return -1;
                 return (leftPrice - rightPrice) * direction;
             });
-        } else if (sortBy === "best-seller") {
+        } else if (sortBy === "best-seller") { //وظيفتها تعرف هل المنتج عليه علامة Best Seller أم لا.
             sorted.sort((left, right) => Number(isBestSeller(right)) - Number(isBestSeller(left)));
         }
 
